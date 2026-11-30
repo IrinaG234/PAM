@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'fitness_page.dart';
 
 void main() {
   runApp(const FitnessApp());
@@ -24,36 +25,32 @@ class FitnessApp extends StatelessWidget {
   }
 }
 
-// ============================================================
-// HOME PAGE
-// ============================================================
+//pagina principala]]StatelessWidget -continutul ei nu se modifica dinamic
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    //scaffold- structura de bazza a unei pagini flutter
     return Scaffold(
       backgroundColor: const Color(0xFFF7F7F7),
 
       body: SafeArea(
         child: SingleChildScrollView(
+          //rularea verticala a paginii
           padding: const EdgeInsets.fromLTRB(
-            20,
-            15,
-            20,
-            30,
+            20,//stanga
+            15,//sus
+            20,//dreapta
+            30,//jos
           ),
 
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
 
             children: [
-
-              // ==================================================
-              // HEADER
-              // ==================================================
-
+              //partea de sus/header
               Row(
                 children: [
 
@@ -111,9 +108,7 @@ class HomePage extends StatelessWidget {
 
               const SizedBox(height: 22),
 
-              // ==================================================
-              // TODAY'S CHALLENGE
-              // ==================================================
+              //today's chalange'
 
               Container(
                 width: double.infinity,
@@ -188,9 +183,7 @@ class HomePage extends StatelessWidget {
 
               const SizedBox(height: 28),
 
-              // ==================================================
-              // FEATURED PLAN
-              // ==================================================
+              //partea cu featured plan
 
               Row(
                 mainAxisAlignment:
@@ -220,12 +213,7 @@ class HomePage extends StatelessWidget {
 
               const SizedBox(height: 12),
 
-              // ==================================================
-              // MASSIVE UPPER BODY
-              //
-              // POZA:
-              // assets/images/gym_main.jpg
-              // ==================================================
+              //partea de dreptunghi cu massive upper body
 
               Container(
                 width: double.infinity,
@@ -339,9 +327,7 @@ class HomePage extends StatelessWidget {
 
               const SizedBox(height: 28),
 
-              // ==================================================
-              // WORKOUT PROGRAMS
-              // ==================================================
+              // workout programs
 
               Row(
                 mainAxisAlignment:
@@ -371,9 +357,7 @@ class HomePage extends StatelessWidget {
 
               const SizedBox(height: 12),
 
-              // ==================================================
-              // FILTER BUTTONS
-              // ==================================================
+              //filtru de button
 
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
@@ -399,22 +383,14 @@ class HomePage extends StatelessWidget {
 
               const SizedBox(height: 14),
 
-              // ==================================================
-              // YOGA + ARM STRENGTHENING
-              // ==================================================
+              //  YOGA + ARM STRENGTHENING pe acelasi rand
+
 
               Row(
                 crossAxisAlignment:
                 CrossAxisAlignment.start,
 
                 children: [
-
-                  // ==================================================
-                  // YOGA
-                  // POZA:
-                  // assets/images/yoga.jpg
-                  // ==================================================
-
                   Expanded(
                     child: _workoutCard(
                       imagePath:
@@ -428,13 +404,6 @@ class HomePage extends StatelessWidget {
                   ),
 
                   const SizedBox(width: 12),
-
-                  // ==================================================
-                  // ARM STRENGTHENING
-                  // POZA:
-                  // assets/images/arm_strength.jpg
-                  // ==================================================
-
                   Expanded(
                     child: _workoutCard(
                       imagePath:
@@ -452,29 +421,17 @@ class HomePage extends StatelessWidget {
               ),
 
               const SizedBox(height: 16),
+      GestureDetector(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const FitnessPage(),
+            ),
+          );
+        },
 
-              // ==================================================
-              // MID CITY GYM TRAINING
-              //
-              // POZA:
-              // assets/images/mid_city_gym.jpg
-              //
-              // ACEST CARD VA FI CLICKABIL
-              // ==================================================
-
-              GestureDetector(
-
-                onTap: () {
-
-                  // AICI VOM PUNE NAVIGAREA
-                  // SPRE PAGINA A DOUA
-
-                  print(
-                    'Mid City Gym Training pressed',
-                  );
-                },
-
-                child: Container(
+        child: Container(
                   width: double.infinity,
                   height: 180,
 
@@ -572,9 +529,7 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  // ============================================================
-  // FILTER BUTTON
-  // ============================================================
+  // =button de foltrare
 
   static Widget _filterButton(
       String text, {
@@ -620,9 +575,7 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  // ============================================================
-  // WORKOUT CARD
-  // ============================================================
+  // card workout
 
   static Widget _workoutCard({
     required String imagePath,
